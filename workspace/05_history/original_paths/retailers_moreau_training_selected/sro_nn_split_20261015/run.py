@@ -342,13 +342,111 @@ def summarize(tests, records, output, elapsed, workers):
     (output / 'RESULTS.md').write_text('\n'.join(lines) + '\n')
 
 
+def extend_edges(base, output, ladder, workers):
+    """Edge extension (user, 2026-11-25). For every reported SRO-FA selection of the sealed base run whose radius is the
+    largest of its grid, train the next ladder radius on the same training rows and score it on the same validation
+    rows; repeat while validation still selects the largest radius tried, until the ladder is exhausted. Seeds that did
+    not select the edge are not extended. The extended selections are sealed before the test set is generated; only
+    those policies are then test-scored. Post hoc: the base test results had already been seen."""
+    base_seal = json.loads((base / 'selection_seal.json').read_text())
+    groups = {}
+    for s in base_seal['selections']:
+        candidates = {float(r): v for r, v in s['candidates'].items()}
+        rho = _rule().select_radius(candidates)
+        if s['method'] == 'FA' and rho == max(candidates):
+            groups[(s['method'], s['case'], s['n'], s['seed'])] = dict(
+                candidates=candidates, policies={}, base_rho=rho)
+    if not groups:
+        raise RuntimeError('No edge selection in the base run')
+    for sub in ('jobs', 'policies'):
+        (output / sub).mkdir(parents=True, exist_ok=True)
+    started, rounds = time.perf_counter(), []
+    pending = set(groups)
+    while pending:
+        specs = []
+        for key in sorted(pending):
+            nxt = [r for r in ladder if r > max(groups[key]['candidates'])]
+            if nxt:
+                method, case, n, seed = key
+                specs.append(dict(id=job_id(method, case, n, seed, nxt[0]), method=method, case=case, n=n,
+                                  seed=seed, rho=nxt[0]))
+        if not specs:
+            break
+        todo = [s for s in specs if not (output / 'jobs' / f"{s['id']}.json").exists()]
+        round_start = time.perf_counter()
+        print(utc(), f'round {len(rounds) + 1}: {len(specs)} jobs ({len(todo)} to run), {workers} workers', flush=True)
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for future in as_completed([pool.submit(train_job, s, output) for s in todo]):
+                r = future.result()
+                print(utc(), r['id'], r['status'], f"{r['wall_time_s']:.1f}s", flush=True)
+        rounds.append(dict(jobs=[s['id'] for s in specs], ran=len(todo), elapsed_s=time.perf_counter() - round_start,
+                           workers=workers))
+        pending = set()
+        for s in specs:
+            record = json.loads((output / 'jobs' / f"{s['id']}.json").read_text())
+            if record['status'] != 'completed':
+                raise RuntimeError(f"{s['id']} failed; no selection is made (see its job record)")
+            key = (s['method'], s['case'], s['n'], s['seed'])
+            groups[key]['candidates'][s['rho']] = record['validation']['mean']
+            groups[key]['policies'][s['rho']] = record['policy_path']
+            if _rule().select_radius(groups[key]['candidates']) == s['rho']:
+                pending.add(key)
+    selections = []
+    for (method, case, n, seed), g in sorted(groups.items()):
+        rho = _rule().select_radius(g['candidates'])
+        path = g['policies'].get(rho) or json.loads(
+            (base / 'jobs' / f"{job_id(method, case, n, seed, rho)}.json").read_text())['policy_path']
+        selections.append(dict(method=method, case=case, n=n, seed=seed, rho=rho, base_rho=g['base_rho'],
+                               id=job_id(method, case, n, seed, rho), validation_mean=g['candidates'][rho],
+                               policy_path=path, policy_sha256=sha256(Path(path).read_bytes()),
+                               still_edge=rho == max(g['candidates']),
+                               candidates={str(r): v for r, v in sorted(g['candidates'].items())}))
+    write_json(output / 'selection_seal.json', dict(
+        sealed_at_utc=utc(), base=str(base), base_seal_sha256=sha256((base / 'selection_seal.json').read_bytes()),
+        ladder=list(ladder), rounds=rounds, selections=selections,
+        rule=_rule().RADIUS_SELECTION_RULE + '; edge seeds only; test not yet generated'))
+    seal_sha = sha256((output / 'selection_seal.json').read_bytes())
+    print(utc(), f'sealed {len(selections)} extended selections, sha256 {seal_sha}', flush=True)
+    tests = test_selected(selections)
+    base_tests = {(t['method'], t['case'], t['n'], t['seed']): t
+                  for t in json.loads((base / 'test_results.json').read_text())['results']}
+    for t in tests:
+        t['base_test_mean'] = base_tests[(t['method'], t['case'], t['n'], t['seed'])]['test']['mean']
+    elapsed = time.perf_counter() - started
+    write_json(output / 'test_results.json', dict(selection_seal_sha256=seal_sha, results=tests,
+                                                  elapsed_s=elapsed, workers=workers, ended_at_utc=utc()))
+    lines = ['# SRO-FA edge extension of the validation-selected radius', '',
+             f'Base: `{base}`. Ladder {list(ladder)}; edge seeds only; selections sealed before the test set. '
+             'Post hoc: the base test results had been seen.', '',
+             '| Case | N | Seed | Base radius | New radius | Still at edge | Validation | Test (base -> new) |',
+             '|---|---:|---:|---:|---:|---|---:|---|']
+    for s, t in zip(selections, tests):
+        lines.append(f"| {s['case']} | {s['n']} | {s['seed']} | {s['base_rho']:g} | {s['rho']:g} | "
+                     f"{'yes' if s['still_edge'] else 'no'} | {s['validation_mean']:.4f} | "
+                     f"{t['base_test_mean']:.4f} -> {t['test']['mean']:.4f} |")
+    lines += ['', '## Runtime', '', '| Job | Seconds |', '|---|---:|']
+    for f in sorted((output / 'jobs').glob('*.json')):
+        lines.append(f"| {f.stem} | {json.loads(f.read_text())['wall_time_s']:.1f} |")
+    lines += ['', f'Elapsed {elapsed:.1f} s ({elapsed / 3600:.2f} h), {workers} single-thread workers; '
+              'concurrent job times are not summed. Per-round elapsed is in selection_seal.json.']
+    (output / 'RESULTS.md').write_text('\n'.join(lines) + '\n')
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=28)
     parser.add_argument('--methods', nargs='+', choices=tuple(METHODS), default=list(METHODS))
+    parser.add_argument('--extend-edges', type=Path, metavar='BASE',
+                        help='edge extension of a sealed base run (2026-11-25); see extend_edges')
+    parser.add_argument('--ladder', type=float, nargs='+', default=[2., 3., 4.])
     args = parser.parse_args()
     output = (HERE / args.output).resolve()
+    if args.extend_edges:
+        if (output / 'selection_seal.json').exists():
+            raise RuntimeError('Extension already sealed')
+        return extend_edges((HERE / args.extend_edges).resolve(), output, sorted(args.ladder), args.workers)
     if (output / 'selection_seal.json').exists():
         raise RuntimeError('Selection already sealed; refusing to retrain')
     for sub in ('jobs', 'policies'):

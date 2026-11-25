@@ -10,8 +10,9 @@ experiments:
 
 Each runs with N = 50/200/800 samples and ten data seeds, under two protocols:
 
-- Protocol A: radius selected on a validation split.
-- Protocol B: full-sample radius sweep.
+- Protocol A: radius selected on a single 80/20 train/validation split (not cross-validation). Where validation
+  selected the largest radius (1.5), the grid was extended post hoc on 25 November 2026 (REPRODUCE.md, section 4).
+- Protocol B: full-sample radius sweep (five-fold CV selects only the learning rate).
 
 | Method | What it is |
 |---|---|

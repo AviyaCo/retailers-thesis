@@ -22,6 +22,15 @@ Pre-launch checks: the split was identical to `src/config.split_data` for R3 and
 R10. The LDR objective was always at or below SRO-FA's, with no material
 infeasibility inside the training boxes. One N=800 LDR solve took about 28 s.
 
+## Edge extension (25 November 2026)
+
+`run.py --extend-edges runs/production_v1 --ladder 2 3 4 --output runs/edge_extension_20261125 --workers 8`
+(tmux `sro_edge_ext_20261125`, log [edge_extension_20261125.log](edge_extension_20261125.log)). For every reported
+SRO-FA selection at the largest grid radius (R10: N50 seeds 0, 2, 3, 4, 8; N200 all; N800 seed 6), the next ladder
+radius is trained on the same training rows and scored on the same validation rows, while validation still selects
+the largest radius tried. Extended selections are sealed before the test set is generated; only they are
+test-scored. Post hoc: the test results above had been seen. Rounds wait for their slowest job (N800).
+
 ## Validation-split run: completed 15 Oct 2026 19:11 UTC
 
 Exit 0: 2,670/2,670 jobs, no failures, 120 selections sealed before the test

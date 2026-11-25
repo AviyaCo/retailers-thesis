@@ -26,7 +26,7 @@ class ProtocolTests(unittest.TestCase):
         saved = deepcopy(original)
         private = b._extension_protocol(original)
         self.assertEqual(original, saved)
-        self.assertEqual(private.pop('radii'), original['radii'] + [2.])
+        self.assertEqual(private.pop('radii'), original['radii'] + list(b.EXTENSION_RADII))
         self.assertEqual(private.pop('experiment'), b.EXPERIMENT)
         self.assertEqual(private, {k: v for k, v in original.items()
                                    if k not in ('radii', 'experiment')})

@@ -139,6 +139,32 @@ Targets in Git:
 - `shipping_validation_qpositive_20261006/production_v1/selected_test_results.json`
 - `sro_nn_split_20261015/runs/production_v1/test_results.json`
 
+### Edge extension of the validation-selected radius (25 November 2026, post hoc)
+
+Rule (user): where validation selects the largest radius of the grid (1.5), train the next radius on the **same
+training rows**, score it on the **same validation rows**, and continue while validation still selects the largest
+radius tried; ladder 2, 3, 4. For Neural CCG, radius 1.0 is also added for those seeds (the grid jumps from 0.7 to 1.5).
+Seeds that did not select 1.5 are not extended. New selections are sealed before the test arrays are read, and only
+they are test-scored. This is a **post hoc** change: the Protocol A test results had already been seen.
+
+Edge cases: Neural CCG R=10 N=50 seeds 2, 5, 7, 8, 9 and R=3 N=50 seed 1; SRO-FA R=10 N=50 seeds 0, 2, 3, 4, 8, N=200
+all seeds, N=800 seed 6 (R=3 and shipping never selected the edge). Commands, from the repository root inside tmux
+(paths relative to `workspace/05_history/original_paths/retailers_moreau_training_selected/`):
+
+| Method | Entry point | Output |
+|---|---|---|
+| SRO-FA | `sro_nn_split_20261015/run.py --output runs/edge_extension_20261125 --extend-edges runs/production_v1 --ladder 2 3 4 --workers 8` (from its folder) | `runs/edge_extension_20261125/` |
+| Neural CCG, R=10 | `green_R10_N50_N200_N800_20260924/extension_radius2_20260925/edge_extension.py --output edge_extension_20261125 --workers 10` | same folder |
+| Neural CCG, R=3 N=50 | `N50_R3_train40_val10/edge_extension.py --output edge_extension_20261125 --workers 2` | same folder |
+
+Both Neural CCG drivers run through `run_legacy.py` (`--cwd <driver folder> --write <driver folder>/<output>`;
+the output folder must exist), reuse the frozen controllers with the saved nominal LR winners (stopping rule, 40-MP
+cap and AP gates unchanged), score the GREEN stopping checkpoint with `src.evaluate.evaluate_policy`, and first
+re-score the original radius-1.5 policy, which must reproduce its stored validation score exactly (`--check-only`
+runs only this preflight). The R=10 driver uses `extension_radius2_20260925/backend.py`, generalized on 25 November
+from the never-run radius-2 design to the radii 1, 2, 3, 4 (an indentation error that prevented import was fixed;
+its unit tests pass). Results: each output's `RESULTS.md`/`results.json` (SRO-FA: `RESULTS.md`, `test_results.json`).
+
 ## 5. Protocol B — full-sample radius sweep (paper figures)
 
 | Method | Entry point |

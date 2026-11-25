@@ -55,7 +55,10 @@ SRO_SOURCE = HOME / 'retailers_problem/R10/sro_fa/sro_fa_sweep.py'
 EXPERIMENT = 'retailer_green_R10_radius2_extension_20260925'
 SIZES = (50, 200, 800)
 SEEDS = tuple(range(10))
-RADIUS = 2.0
+RADIUS = 2.0  # SRO-FA part (full-N replay design, never run)
+# Neural CCG radii added on top of the original grid (user 2026-11-25: Protocol A edge extension, 1.0 fill-in
+# plus ladder 2, 3, 4). The appended protocol grid only admits these radii; no historical selector is run.
+EXTENSION_RADII = (1.0, 2.0, 3.0, 4.0)
 LOCAL_NAMES = ('backend.py', 'test_backend.py')
 COMPARISON_NAMES = ('evaluation.py', 'reference.py', 'test_evaluation.py',
     'plot_comparison.py', 'test_plot.py', 'run_comparison.py', 'test_runner.py',
@@ -131,7 +134,7 @@ def _extension_protocol(original):
           and protocol['data_seeds'] == list(SEEDS), 'Wrong original R10 protocol')
     check(protocol['radii'] == [0., .001, .003, .01, .03, .2, .4, .7, 1.5],
           'Changed original green grid')
-    protocol['radii'].append(RADIUS)
+    protocol['radii'].extend(EXTENSION_RADII)
     protocol['experiment'] = EXPERIMENT
     # Retain the historical selection description verbatim. This backend runs
     # one fixed radius and does not invoke the historical radius selector.
@@ -217,7 +220,7 @@ def _private_green(original, common, text):
 
     def metadata(n_total, seed=None, radius=None, method=None):
         row = common.metadata(n_total, seed, radius, method)
-        row.update(experiment=EXPERIMENT, extension_radius=RADIUS,
+        row.update(experiment=EXPERIMENT, extension_radius=radius,
                    worker_count=module.WORKER_COUNT,
                    nominal_origin_contract=CACHED_ORIGIN,
                    radius_selection='not performed; fixed radius extension only')
@@ -259,7 +262,7 @@ def configure_worker(manifest_path):
     check(sha(R3_GREEN) == manifest['source_sha256'][str(R3_GREEN)],
           'Original R3 controller source changed')
     private = _private_green(original, common, R3_GREEN.read_text())
-        private.WORKER_COUNT = _workers(manifest, 'ccg')
+    private.WORKER_COUNT = _workers(manifest, 'ccg')
     common.configure_worker()
     check(common.torch.get_num_threads() == common.torch.get_num_interop_threads() == 1,
           'Require single-threaded Torch worker')
@@ -291,12 +294,13 @@ def _saved_winner(n, seed, winner):
               and sha(winner[path_key]) == winner[hash_key], 'Saved nominal input changed')
 
 
-def green_job(n, seed, winner, output_root, provenance_path):
+def green_job(n, seed, winner, output_root, provenance_path, radius=RADIUS):
     _identity(n, seed)
+    check(radius in EXTENSION_RADII, 'Radius outside the extension grid')
     started = time.perf_counter()
     configure_worker(provenance_path)
     _saved_winner(n, seed, winner)
-    result = green.run_configuration(n, seed, RADIUS, _output(output_root),
+    result = green.run_configuration(n, seed, radius, _output(output_root),
                                      deepcopy(winner), provenance_path)
     # The inherited wall_time_s remains the CCG invocation, excluding cached
     # nominal training. This distinct timer includes wrapper source verification.

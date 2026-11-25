@@ -1,0 +1,42 @@
+{
+  "kind": "filesystem-compatibility invocation; NOT measured model runtime",
+  "started_at": "2026-11-25T12:25:12.581742+00:00",
+  "status": "failed",
+  "cwd": "/data/home/aviyac/retailers_moreau_training_selected/green_R10_N50_N200_N800_20260924/extension_radius2_20260925",
+  "command": [
+    "/data/home/aviyac/ap_env/bin/python",
+    "-B",
+    "-c",
+    "\nimport sys, json; sys.path.insert(0,'.')\nimport backend as b\norig=json.load(open(b.ORIGINAL_PROVENANCE))['source_sha256']\npaths=b.source_paths(); bad=[]; missing=[]\nimport os\nfor p in paths:\n    if not os.path.exists(p): missing.append(str(p)); continue\n    h=b.sha(p)\n    if str(p) in orig and orig[str(p)]!=h: bad.append(str(p))\nprint('paths',len(paths),'missing',missing,'changed vs original',bad)\nprint('HERE',b.HERE)\ns=json.load(open(b.ORIGINAL_SUMMARY)); jobs=s['phases']['lr_validation']['jobs']\nw=[j['winner'] for j in jobs if j['Ntotal']==50 and j['seed']==2][0]\nprint('winner keys',sorted(w)[:30]); print(w['checkpoint'], os.path.exists(w['checkpoint']), b.sha(w['checkpoint'])==w['checkpoint_sha256'])\n"
+  ],
+  "explicit_writable_directories": [],
+  "physical_roots": {
+    "hydro_rcr": "hydro_experiment/workspace/05_history/legacy_nominal/hydro_rcr",
+    "hydro_rcr_forgetting_factor_a": "hydro_experiment/workspace/05_history/legacy_nominal/hydro_rcr_forgetting_factor_a",
+    "hydro_rcr_stable_mixing_b": "hydro_experiment/workspace/05_history/legacy_nominal/hydro_rcr_stable_mixing_b",
+    "hydro_rcr_rescaled": "hydro_experiment/workspace/05_history/legacy_nominal/hydro_rcr_rescaled",
+    "hydro_rcr_moreau_from_scratch": "hydro_experiment/workspace/05_history/moreau_nominal/hydro_rcr_moreau_from_scratch",
+    "hydro_ap10000_extension": "hydro_experiment/workspace/05_history/ap_diagnostics/hydro_ap10000_extension",
+    "hydro_ap_bounded_trial": "hydro_experiment/workspace/05_history/ap_diagnostics/hydro_ap_bounded_trial",
+    "hydro_ap_bounded_recheck": "hydro_experiment/workspace/05_history/ap_diagnostics/hydro_ap_bounded_recheck",
+    "hydro_ap_bounded_parallel_continue": "hydro_experiment/workspace/05_history/ap_diagnostics/hydro_ap_bounded_parallel_continue",
+    "hydro_moreau_ccg_one_cycle": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_ccg_one_cycle",
+    "hydro_moreau_ccg_second_cycle": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_ccg_second_cycle",
+    "hydro_moreau_ccg_until_convergence": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_ccg_until_convergence",
+    "hydro_moreau_ccg_gap_tolerance": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_ccg_gap_tolerance",
+    "hydro_moreau_validation_radius_half": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_validation_radius_half",
+    "hydro_moreau_small_radius_grid": "hydro_experiment/workspace/05_history/ccg_chronology/hydro_moreau_small_radius_grid",
+    "hydro_center34_investigation": "hydro_experiment/workspace/05_history/numerical_diagnostics/hydro_center34_investigation",
+    "hydro_sddp_empirical_reference": "hydro_experiment/workspace/05_history/sddp_reference/hydro_sddp_empirical_reference",
+    "retailers_problem": "retailers_experiment/workspace/05_history/original_paths/retailers_problem",
+    "retailers_with_shipping": "retailers_experiment/workspace/05_history/original_paths/retailers_with_shipping",
+    "retailers_moreau_training_selected": "retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected",
+    "retailers_moreau": "retailers_experiment/workspace/05_history/original_paths/retailers_moreau",
+    "retailers_moreau_N50_R3_net16_v2": "retailers_experiment/workspace/05_history/original_paths/retailers_moreau_N50_R3_net16_v2",
+    "retailers_scs_vs_moreau": "retailers_experiment/workspace/05_history/original_paths/retailers_scs_vs_moreau"
+  },
+  "historical_records_modified": false,
+  "returncode": 1,
+  "ended_at": "2026-11-25T12:25:12.729965+00:00",
+  "wall_seconds": 0.14751360658556223
+}
