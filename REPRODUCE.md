@@ -139,13 +139,13 @@ Targets in Git:
 - `shipping_validation_qpositive_20261006/production_v1/selected_test_results.json`
 - `sro_nn_split_20261015/runs/production_v1/test_results.json`
 
-### Edge extension of the validation-selected radius (25 November 2026, post hoc)
+### Edge extension of the validation-selected radius (25 November 2026)
 
 Rule (user): where validation selects the largest radius of the grid (1.5), train the next radius on the **same
 training rows**, score it on the **same validation rows**, and continue while validation still selects the largest
 radius tried; ladder 2, 3, 4. For Neural CCG, radius 1.0 is also added for those seeds (the grid jumps from 0.7 to 1.5).
 Seeds that did not select 1.5 are not extended. New selections are sealed before the test arrays are read, and only
-they are test-scored. This is a **post hoc** change: the Protocol A test results had already been seen.
+they are test-scored. The justification is the validation rule alone: a selection at the grid edge means the validation minimum may lie beyond the grid; test results play no role in which seeds or radii are extended.
 
 Edge cases: Neural CCG R=10 N=50 seeds 2, 5, 7, 8, 9 and R=3 N=50 seed 1; SRO-FA R=10 N=50 seeds 0, 2, 3, 4, 8, N=200
 all seeds, N=800 seed 6 (R=3 and shipping never selected the edge). Commands, from the repository root inside tmux

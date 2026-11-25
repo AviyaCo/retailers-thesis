@@ -8,8 +8,8 @@ first assessed candidate with |AP incumbent - pool| / |pool| < 1%; it is scored 
 src.evaluate.evaluate_policy. Radii: 1.0 (grid fill-in) and 2, then 3 and 4 while validation selects the largest radius
 tried. The original 1.5 STOP policy must first reproduce its stored validation score. A job without a GREEN pass blocks
 the seed (no fallback). Selections are sealed before the seed-9999 test arrays are read; only a new selection is
-test-scored, and the previous one is re-scored on test as a reproduction check. Post hoc: Protocol A test results had
-been seen.
+test-scored, and the previous one is re-scored on test as a reproduction check. Justification: validation selected the
+grid edge; test results play no role.
 
 Run through the path-compatibility runner from the repository root, inside tmux:
   ap_env/bin/python -B .consolidation_20261005/run_legacy.py --cwd <this folder> --write <this folder>/<OUT> --

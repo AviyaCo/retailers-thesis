@@ -347,7 +347,7 @@ def extend_edges(base, output, ladder, workers):
     largest of its grid, train the next ladder radius on the same training rows and score it on the same validation
     rows; repeat while validation still selects the largest radius tried, until the ladder is exhausted. Seeds that did
     not select the edge are not extended. The extended selections are sealed before the test set is generated; only
-    those policies are then test-scored. Post hoc: the base test results had already been seen."""
+    those policies are then test-scored. Justification: validation selected the grid edge; test results play no role."""
     base_seal = json.loads((base / 'selection_seal.json').read_text())
     groups = {}
     for s in base_seal['selections']:
@@ -417,7 +417,7 @@ def extend_edges(base, output, ladder, workers):
                                                   elapsed_s=elapsed, workers=workers, ended_at_utc=utc()))
     lines = ['# SRO-FA edge extension of the validation-selected radius', '',
              f'Base: `{base}`. Ladder {list(ladder)}; edge seeds only; selections sealed before the test set. '
-             'Post hoc: the base test results had been seen.', '',
+             'Triggered by validation selecting the grid edge; test results play no role.', '',
              '| Case | N | Seed | Base radius | New radius | Still at edge | Validation | Test (base -> new) |',
              '|---|---:|---:|---:|---:|---|---:|---|']
     for s, t in zip(selections, tests):

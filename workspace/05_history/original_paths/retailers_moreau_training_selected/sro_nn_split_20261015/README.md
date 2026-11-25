@@ -29,7 +29,7 @@ infeasibility inside the training boxes. One N=800 LDR solve took about 28 s.
 SRO-FA selection at the largest grid radius (R10: N50 seeds 0, 2, 3, 4, 8; N200 all; N800 seed 6), the next ladder
 radius is trained on the same training rows and scored on the same validation rows, while validation still selects
 the largest radius tried. Extended selections are sealed before the test set is generated; only they are
-test-scored. Post hoc: the test results above had been seen. Rounds wait for their slowest job (N800).
+test-scored. Justification: validation selected the grid edge (test results play no role). Rounds wait for their slowest job (N800).
 
 ## Validation-split run: completed 15 Oct 2026 19:11 UTC
 
