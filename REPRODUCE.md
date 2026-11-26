@@ -176,7 +176,10 @@ never selected.
 | SRO-FA | R=10 N=200 | all | all stay 1.5 (radius 2 worse on every seed) | unchanged (72.5903) |
 | SRO-FA | R=10 N=800 | 6 | stays 1.5 | unchanged (72.2893) |
 
-The original radius-1.5 policies reproduced their stored validation and test values exactly. Runtime: Neural CCG
+The original radius-1.5 policies reproduced their stored validation and test values exactly. The Protocol A paired tests
+(`comparison/paper_figures/statistical_tests_validation_20261103/paired_tests_validation.py`) read these sealed
+extended selections; only the R=10 N=50 row changes (NN - SRO-FA -0.886 (SE 0.600), t-test p 0.17, Wilcoxon p
+0.084, 9/10). The Protocol B figures are full-sample sweeps without radius selection and are unaffected. Runtime: Neural CCG
 radius 1.0 took 0.5-3.2 h and radius 2 1.2-5.3 h per seed (5.37 h elapsed, 10 workers); SRO-FA N=800 radius 2 took
 7.1 h, N=200 84-108 s, N=50 2-4 s (7.1 h elapsed, 8 workers). The server load was 80-210 on 72 CPUs during these
 runs, so these times are not comparable with the historical ones.

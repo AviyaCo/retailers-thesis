@@ -8,6 +8,18 @@
   "selections": {
    "path": "/data/home/aviyac/retailers_experiment/comparison/paper_figures/radius_selection_20261118/selections_new_rule.json",
    "sha256": "9eb29c81ad70a7a42b6fcbc13908722ee70412f3ee89acf5a0534ef65710f603"
+  },
+  "nn_r10_extension": {
+   "path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/green_R10_N50_N200_N800_20260924/extension_radius2_20260925/edge_extension_20261125/results.json",
+   "sha256": "5be6adfe001a9777e1661850e7bd525a778bb5216f6a158ab3ef78fa3657c0f3"
+  },
+  "nn_r3_extension": {
+   "path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/N50_R3_train40_val10/edge_extension_20261125/results.json",
+   "sha256": "f94098b211075e7f0eab7bd0a7c225a690f2aa1b52edc1bd23745665a96cdd3e"
+  },
+  "sro_fa_extension": {
+   "path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/edge_extension_20261125/test_results.json",
+   "sha256": "9cb35d32b17e93435edc3818f01707bdc9cad5610c6f6fc0ec9eef8144d0cbf2"
   }
  },
  "results": [
@@ -209,61 +221,61 @@
    "Ntotal": 50,
    "Ntrain": 40,
    "Nval": 10,
-   "nn_mean": 73.02810864894316,
-   "sro_fa_mean": 73.89655536009228,
-   "diff_mean": -0.868446711149143,
-   "diff_se": 0.6044101012026186,
-   "diff_pct": -1.1752194766281978,
+   "nn_mean": 73.0062399218269,
+   "sro_fa_mean": 73.89212503565128,
+   "diff_mean": -0.8858851138243736,
+   "diff_se": 0.600147885245015,
+   "diff_pct": -1.1988897509673109,
    "nn_cheaper": 9,
    "seeds": 10,
-   "t_p": 0.18459915406289373,
+   "t_p": 0.17402306316571137,
    "wilcoxon_exact_p": 0.083984375,
    "nn_selected_radius": [
     0.2,
     0.4,
-    1.5,
+    1.0,
     0.4,
     0.7,
     1.5,
     0.4,
     1.5,
     1.5,
-    1.5
+    1.0
    ],
    "sro_fa_selected_radius": [
     1.5,
     1.0,
-    1.5,
-    1.5,
+    2.0,
+    2.0,
     1.5,
     1.0,
     0.75,
     1.0,
-    1.5,
+    2.0,
     1.0
    ],
    "nn_per_seed": [
     77.34201520386212,
     72.96366950121292,
-    71.44381732508413,
+    71.76953106682735,
     71.68762061842436,
     72.34756661739279,
     72.42611022109482,
     74.55000133112007,
     72.80160760686154,
     71.64987010553195,
-    73.06880795884685
+    72.52440694594114
    ],
    "sro_fa_per_seed": [
     72.95999605618701,
     75.31119538845853,
-    73.04211404706184,
-    73.3589417911455,
+    73.13830951849381,
+    73.19664912211607,
     73.79475771429037,
     73.86839886243901,
     75.29649055501226,
     74.68080285109725,
-    72.95274149895548,
+    72.97453545214276,
     73.70011483627572
    ]
   },

@@ -6,6 +6,8 @@ score", read from radius_selection_20261118/selections_new_rule.json (which read
 stored test evaluations of the original runs; the previous rule was "exact tie -> smaller radius").
 Both methods train on the same 80% split rows (40/160/640) and select the radius
 per seed on the same 20% validation rows (10/40/160); test = seed 9999, 10,000 rows.
+Edge extension (2026-11-25): where validation selected the largest grid radius (1.5), the grid was extended on the same
+rows (REPRODUCE.md, section 4); the sealed extended selections and their test means replace those seeds' entries.
 Run: ../ap_env/bin/python comparison/paper_figures/statistical_tests_validation_20261103/paired_tests_validation.py
 """
 import hashlib
@@ -16,7 +18,12 @@ import numpy as np
 from scipy import stats
 
 HERE = Path(__file__).resolve().parent
-SOURCES = dict(selections=HERE.parent / 'radius_selection_20261118/selections_new_rule.json')
+HISTORY = HERE.parents[2] / 'workspace/05_history/original_paths/retailers_moreau_training_selected'
+SOURCES = dict(selections=HERE.parent / 'radius_selection_20261118/selections_new_rule.json',
+               nn_r10_extension=HISTORY / 'green_R10_N50_N200_N800_20260924/extension_radius2_20260925/'
+                                          'edge_extension_20261125/results.json',
+               nn_r3_extension=HISTORY / 'N50_R3_train40_val10/edge_extension_20261125/results.json',
+               sro_fa_extension=HISTORY / 'sro_nn_split_20261015/runs/edge_extension_20261125/test_results.json')
 CASES = (('R3', 'R=3'), ('R10', 'R=10'), ('shipping_R3', 'R=3 shipping'))
 SIZES = (50, 200, 800)
 SEEDS = range(10)
@@ -33,6 +40,20 @@ def load():
         target = {'neural_ccg': nn, 'sro_fa': fa}.get(row['source'])
         if target is not None:
             target[(case[row['setting']], row['N'], row['seed'])] = (row['new_radius'], row['new_test_mean'])
+    for key in ('nn_r10_extension', 'nn_r3_extension'):
+        for row in json.loads(SOURCES[key].read_text())['rows']:
+            if row['blocked'] is not None:
+                raise ValueError(f'Blocked extension row: {row}')
+            k = (f"R{row['R']}", row['Ntotal'], row['seed'])
+            if nn[k] != (row['base_radius'], row['base_test_mean']):
+                raise ValueError(f'Extension base differs from the stored selection: {k}')
+            if row['selected_radius'] != row['base_radius']:
+                nn[k] = (row['selected_radius'], row['test']['selected']['mean'])
+    for row in json.loads(SOURCES['sro_fa_extension'].read_text())['results']:
+        k = (row['case'], row['n'], row['seed'])
+        if row['method'] != 'FA' or fa[k][1] != row['base_test_mean']:
+            raise ValueError(f'SRO-FA extension base differs from the stored selection: {k}')
+        fa[k] = (row['rho'], row['test']['mean'])
     expected = {(c, n, s) for c, _ in CASES for n in SIZES for s in SEEDS}
     if set(nn) != expected or set(fa) != expected:
         raise ValueError('Incomplete or unexpected per-seed coverage')
@@ -72,6 +93,8 @@ def main():
              'Both methods: same 40/160/640 training rows, radius chosen per seed on the same 10/40/160',
              'validation rows, same 10,000-row seed-9999 test. Difference = NN - SRO-FA (negative = NN cheaper).',
              'Radius rule (2026-11-18): largest radius within 1e-6 of the minimum validation score.',
+             'Edge extension (2026-11-25): seeds that selected the largest grid radius were extended on the same rows',
+             '(REPRODUCE.md, section 4); their sealed extended selections are used.',
              'Shipping: 0.1 per raw q2 > 0 for both. Read-only analysis of saved per-seed test means.', '',
              '| Setting | N | NN | SRO-FA | NN-SRO-FA (SE) | % | NN cheaper | t-test p | Wilcoxon p |',
              '|---|---:|---:|---:|---:|---:|---:|---:|---:|']
