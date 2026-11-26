@@ -50,6 +50,8 @@ metadata, without affecting checkpoint identities or AP/replay calculations.
 Fresh preparation now binds each intermediate's own pool/candidate ID and marks
 its unmeasured training runtime unavailable; original numerical evidence is
 unchanged. Reprepare into a fresh directory to use the corrected metadata.
+Runtime summaries include count, mean, median, minimum and maximum by selected
+target radius, alongside the measured whole-invocation elapsed time.
 
 The finite-scenario LP shares root decisions and observed-history shipment
 decisions across **all** uncertainty sets. All box corners strengthen it;

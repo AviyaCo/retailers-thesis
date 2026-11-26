@@ -155,6 +155,13 @@ def main():
                   minimum=min(times), maximum=max(times), unit="seconds",
                   overall_sweep_elapsed_seconds=receipt.get("wall_time_s"),
                   current_scope="certification only; cached training is not current model training")
+    timing["by_target_radius"] = {}
+    for radius in sorted({r["radius"] for r in results}):
+        values = [r["wall_time_s"] for r in results if r["radius"] == radius]
+        timing["by_target_radius"][radius] = dict(Ntrain=results[0]["Ntrain"],
+            method="frozen-policy certification", count=len(values),
+            mean=statistics.mean(values), median=statistics.median(values),
+            minimum=min(values), maximum=max(values), unit="seconds")
     (folder / "runtime_summary.json").write_text(json.dumps(timing, indent=2)+"\n")
     text.extend(["## Runtime and scope", "", str(timing), "",
                  "Per-box wall times, solver runtimes, statuses, gaps, iterations and timestamps are preserved "

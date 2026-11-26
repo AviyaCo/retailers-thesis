@@ -80,7 +80,7 @@ SRO-FA is frozen at its own recorded validation choice and evaluated at the **ne
 
 ## Runtime and scope
 
-{'count': 1, 'mean': 66.66714164987206, 'median': 66.66714164987206, 'minimum': 66.66714164987206, 'maximum': 66.66714164987206, 'unit': 'seconds', 'overall_sweep_elapsed_seconds': 67.70226798579097, 'current_scope': 'certification only; cached training is not current model training'}
+{'count': 1, 'mean': 66.66714164987206, 'median': 66.66714164987206, 'minimum': 66.66714164987206, 'maximum': 66.66714164987206, 'unit': 'seconds', 'overall_sweep_elapsed_seconds': 67.70226798579097, 'current_scope': 'certification only; cached training is not current model training', 'by_target_radius': {0.4: {'Ntrain': 40, 'method': 'frozen-policy certification', 'count': 1, 'mean': 66.66714164987206, 'median': 66.66714164987206, 'minimum': 66.66714164987206, 'maximum': 66.66714164987206, 'unit': 'seconds'}}}
 
 Per-box wall times, solver runtimes, statuses, gaps, iterations and timestamps are preserved in AP result files. Per-policy AP sweep elapsed time is not the sum of concurrent box wall times. Historical nominal and CCG timings, when recorded by the replay manifest, remain cached metadata rather than new training timings. SRO-FA construction/optimization and independent expected-cost evaluation were not rerun. Unavailable historical fields require a rerun to measure, not an estimate.
 

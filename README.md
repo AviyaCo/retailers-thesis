@@ -289,3 +289,5 @@ The ten-seed extension has numerical global gaps below 1% on 3/10 seeds,
 same-class optimization-error lower bound. Intermediate provenance metadata
 was corrected for fresh preparation without changing the completed numerical
 results; their launched sources and original manifests remain preserved.
+Runtime summaries separate selected target radii rather than presenting
+heterogeneous configurations as one comparable timing group.

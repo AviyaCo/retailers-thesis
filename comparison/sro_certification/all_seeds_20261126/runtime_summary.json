@@ -6,5 +6,47 @@
   "maximum": 72.80655881669372,
   "unit": "seconds",
   "overall_sweep_elapsed_seconds": 607.9446955490857,
-  "current_scope": "certification only; cached training is not current model training"
+  "current_scope": "certification only; cached training is not current model training",
+  "by_target_radius": {
+    "0.03": {
+      "Ntrain": 40,
+      "method": "frozen-policy certification",
+      "count": 4,
+      "mean": 51.94466406758875,
+      "median": 52.99573164852336,
+      "minimum": 48.673488380387425,
+      "maximum": 53.11370459292084,
+      "unit": "seconds"
+    },
+    "0.2": {
+      "Ntrain": 40,
+      "method": "frozen-policy certification",
+      "count": 2,
+      "mean": 60.10749860852957,
+      "median": 60.10749860852957,
+      "minimum": 56.92693293001503,
+      "maximum": 63.28806428704411,
+      "unit": "seconds"
+    },
+    "0.4": {
+      "Ntrain": 40,
+      "method": "frozen-policy certification",
+      "count": 3,
+      "mean": 66.96750187935929,
+      "median": 64.61180160101503,
+      "minimum": 63.4841452203691,
+      "maximum": 72.80655881669372,
+      "unit": "seconds"
+    },
+    "1.5": {
+      "Ntrain": 40,
+      "method": "frozen-policy certification",
+      "count": 1,
+      "mean": 72.14617179706693,
+      "median": 72.14617179706693,
+      "minimum": 72.14617179706693,
+      "maximum": 72.14617179706693,
+      "unit": "seconds"
+    }
+  }
 }
