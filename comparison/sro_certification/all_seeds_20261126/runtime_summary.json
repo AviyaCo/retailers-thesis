@@ -1,0 +1,10 @@
+{
+  "count": 10,
+  "mean": 60.10423309225589,
+  "median": 60.10749860852957,
+  "minimum": 48.673488380387425,
+  "maximum": 72.80655881669372,
+  "unit": "seconds",
+  "overall_sweep_elapsed_seconds": 607.9446955490857,
+  "current_scope": "certification only; cached training is not current model training"
+}

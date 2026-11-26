@@ -272,3 +272,20 @@ The unchanged September 28 retry completed all 570 evaluations and published
 both overlays in 1,561.301943 seconds (26.021699 minutes), with 16 single-thread
 workers. These results belong to the frozen historical comparison, not to this
 new shared implementation. No solver settings or resource guards were relaxed.
+# Training-SRO certificates (26 November 2026)
+
+[comparison/sro_certification/](comparison/sro_certification/) contains an
+evaluation-only R3 zero-fee pilot and ten-seed extension using the recorded
+Protocol A validation selections. It compares nominal, robust, intermediate
+and continuation checkpoints on each selected neural policy's original
+40 training boxes, alongside frozen SRO-FA. Globally shared-history LP and PI
+lower bounds, fixed-policy AP upper bounds, same-class approximation/optimization
+error bounds, solver evidence and current-invocation timings are preserved.
+These are numerical real-arithmetic certificates, not exact floating-point or
+population expected-cost guarantees. No training or final-data access occurs.
+See [REPRODUCE.md](REPRODUCE.md) for commands and checkpoint availability limits.
+The ten-seed extension has numerical global gaps below 1% on 3/10 seeds,
+5% on 8/10 and 10% on 9/10. Every selected checkpoint has a positive
+same-class optimization-error lower bound. Intermediate provenance metadata
+was corrected for fresh preparation without changing the completed numerical
+results; their launched sources and original manifests remain preserved.

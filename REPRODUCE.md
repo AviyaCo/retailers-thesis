@@ -12,6 +12,54 @@ all three experiments (R=3, R=10, R=3 with fixed shipping fee f=0.1), N = 50/200
 
 ## 1. What the repository contains, and what it does not
 
+### Training-SRO certificates (26 November 2026)
+
+The evaluation-only entry point is
+[comparison/sro_certification/run.py](comparison/sro_certification/run.py).
+It uses the archived GREEN stopping-checkpoint manifest and recorded
+validation choices (including the 18-November amendment), without retraining
+or selecting on SRO comparisons. Ntotal=50 means **40 training centers** in
+Protocol A. Nominal, other-radius endpoints, intermediate states and BLACK
+continuation are grouped only when the architecture and projection are identical.
+SRO-FA is replayed on the same neural target boxes.
+
+```sh
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+ap_env/bin/python -B -m unittest discover \
+  -s retailers_experiment/comparison/sro_certification -p test_run.py
+ap_env/bin/python -B retailers_experiment/comparison/sro_certification/run.py prepare \
+  --output retailers_experiment/comparison/sro_certification/<new-run> --seeds 0
+# Run the next command inside a named tmux session; keep stdout/stderr in run.log.
+ap_env/bin/python -B -u retailers_experiment/comparison/sro_certification/run.py run \
+  --output retailers_experiment/comparison/sro_certification/<new-run> \
+  --seeds 0 --workers 2 --ap-seconds 30 --lp-seconds 30
+ap_env/bin/python -B retailers_experiment/comparison/sro_certification/report.py \
+  retailers_experiment/comparison/sro_certification/<new-run>
+```
+
+Commands above run from the home-repository root. `prepare` creates an exclusive
+output and binds checkpoints, original training rows/pools and computational
+sources before solves. `run` refuses source changes; outputs are not overwritten.
+The initial pilot is `pilot_20261126`; the validated ten-seed extension is
+`all_seeds_20261126`. Raw results, numerical certificate tables, models, logs,
+solutions and per-phase/per-policy timing records remain on the original server.
+The published source alone cannot replace missing checkpoint/pool artifacts.
+The completed runs retain their launched source read-only in `frozen/run.py`.
+Original intermediate-checkpoint manifests inherited primary-target pool/timing
+metadata, without affecting checkpoint identities or AP/replay calculations.
+Fresh preparation now binds each intermediate's own pool/candidate ID and marks
+its unmeasured training runtime unavailable; original numerical evidence is
+unchanged. Reprepare into a fresh directory to use the corrected metadata.
+
+The finite-scenario LP shares root decisions and observed-history shipment
+decisions across **all** uncertainty sets. All box corners strengthen it;
+independent PI LPs at all corners give a second lower bound. Fixed-policy AP
+**ObjBound** supplies upper bounds, whereas admissible replay supplies lower
+bounds. Certificates refer to the canonical **real-arithmetic** coefficient
+map with frozen Torch-computed inventory constants. Float32 replay is checked at
+witnesses, but no global rounding-error certificate is claimed. Positive fixed
+charges, new expected-cost data, and frozen-policy radius profiles are excluded.
+
 | In this repository | Not included (kept on the original server) |
 |---|---|
 | All source code (`.py`, `.sh`), including each campaign's launch-time source snapshots and tests | Model checkpoints (`.pth`), pools, raw evaluation arrays (`.npy/.npz`) |
