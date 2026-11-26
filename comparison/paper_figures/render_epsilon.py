@@ -5,12 +5,15 @@ the curly epsilon. This wrapper builds the identical figures (same data loaders,
 and only replaces the x-axis label with U+03F5. Writes NEW folders; `published/` and
 `shipping_published/` are left untouched.
 Run from the experiment root: python -m comparison.paper_figures.render_epsilon
+--extended (2026-11-26): same figures with the full-N radius extension (Neural CCG radii 1 and 2, SRO-FA radius 2),
+x-axis to 2, written to new folders with the suffix _extended_r2.
 """
+import argparse
 import json
 
 import matplotlib.pyplot as plt
 
-from .full_n import load_full_n_data
+from .full_n import load_extended_full_n_data, load_full_n_data
 from .render import ROOT, build_figure
 from .render_shipping import build_shipping_figure
 
@@ -23,12 +26,23 @@ OUTPUTS = {
 }
 
 
+EXTENDED_TICKS = [0., .001, .01, .1, .4, 1., 2.]
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--extended', action='store_true')
+    extended = parser.parse_args().extended
+    suffix = '_extended_r2' if extended else ''
+    options = dict(max_radius=2., ticks=EXTENDED_TICKS) if extended else {}
+    loader = load_extended_full_n_data if extended else load_full_n_data
     for folder in {spec[0] for spec in OUTPUTS.values()}:
-        (ROOT / folder).mkdir(exist_ok=False)
-    for kind, (folder, stem, build) in OUTPUTS.items():
-        data = load_full_n_data(kind)
-        fig = build(data)
+        (ROOT / (folder + suffix)).mkdir(exist_ok=False)
+    for kind, (folder, stem, _) in OUTPUTS.items():
+        folder += suffix
+        data = loader(kind)
+        fig = (build_shipping_figure(data, **options) if kind == 'shipping_R3'
+               else build_figure(data, 10 if kind == 'R10' else 3, **options))
         try:
             for ax in fig.axes:
                 if ax.get_xlabel() != r'$\epsilon_N$':
@@ -45,7 +59,11 @@ def main():
             change='x-axis label U+03B5 (curly epsilon) -> U+03F5 (straight lunate epsilon); '
                    'everything else identical (same loaders, same build functions)',
             script='render_epsilon.py', new_training_or_evaluation=False)
-        (ROOT / folder / 'provenance.json').write_text(json.dumps(record, indent=2) + '\n')
+        if extended:
+            record.update(new_training_or_evaluation=True, radius_extension=data['radius_extension_provenance'],
+                          change=record['change'] + '; full-N radius extension: Neural CCG radii 1 and 2, '
+                          'SRO-FA radius 2, x-axis to 2')
+        (ROOT / (folder + suffix) / 'provenance.json').write_text(json.dumps(record, indent=2) + '\n')
 
 
 if __name__ == '__main__':

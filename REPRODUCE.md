@@ -197,6 +197,25 @@ runs, so these times are not comparable with the historical ones.
 Targets in Git: `green_fullN_cv_20261011/runs/production_v1/published/{R3,R10,shipping_R3}/plot_data.json`
 and `training_seal.json`, `RESULTS.md`, `runtime_report.json`.
 
+### Full-N radius extension to 1 and 2 (26 November 2026)
+
+Because the Protocol A edge extension selected radius 1 (Neural CCG) and 2 (SRO-FA) for some seeds, the full-N
+figures are extended to these radii (user decision), for all three experiments, N = 50/200/800, seeds 0-9:
+
+| Method | Entry point (relative to `workspace/05_history/original_paths/retailers_moreau_training_selected/`) |
+|---|---|
+| Neural CCG, radii 1 and 2 (180 configurations) | `green_fullN_radius_extension_20261126/extend.py --output runs/production_v1 --workers 20` through `run_legacy.py` (`--cwd` that folder, `--write` its `runs/`); `--preflight` first |
+| SRO-FA, radius 2 (90 fits) | `sro_nn_split_20261015/run_full_n.py --method FA --cases R3 R10 shipping_R3 --radii 2 --check-radius 1.5 --output runs/fullN_FA_r2_20261126 --workers 8` (from its folder) |
+| Figures | `python -m comparison.paper_figures.render_epsilon --extended` → `published_straight_epsilon_extended_r2/`, `shipping_published_straight_epsilon_extended_r2/` |
+
+`extend.py` reuses the frozen backend, the cached full-N nominal policies, the GREEN controller and the evaluation
+helpers of `green_fullN_cv_20261011`; it only admits radii 1 and 2 in its own processes and manifests. Its preflight
+reran three original configurations (identical learned states and stopping candidates) and re-scored three original
+policies (identical test and own-pool means). The SRO-FA run first refits radius 1.5 for N = 50 and 200 and must
+reproduce all 60 historical full-N test costs; it did. Shipping uses the historical full-N shipping sweep's own
+definitions (3,000 s limit, 1% MIP gap, 2 threads, incumbent kept), because the shared `run.py` solver did not
+reproduce that curve (kept as evidence in `runs/_failed_shipping_reproduction_fullN_FA_r2_20261126/`).
+
 ## 6. SAA-kNN and clairvoyant references
 
 Paths relative to `workspace/05_history/original_paths/`. These values are saved

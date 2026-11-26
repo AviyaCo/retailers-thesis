@@ -77,3 +77,65 @@ def load_full_n_data(kind):
         'new_training_or_evaluation': False,
     }
     return data
+
+
+EXTENSION = HISTORY / 'retailers_moreau_training_selected/green_fullN_radius_extension_20261126/runs/production_v1'
+SRO_EXTENSION = HISTORY / 'retailers_moreau_training_selected/sro_nn_split_20261015/runs/fullN_FA_r2_20261126'
+
+
+def _insert(curve, field, values):
+    """Insert {radius: per-seed values} into a radius-major curve; recompute mean and 20/80 percentiles."""
+    import numpy as np
+    rows = dict(zip(curve['radius'], curve[field]['per_seed']))
+    if set(values) & set(rows):
+        raise ValueError('Extension radius already in the curve')
+    rows.update(values)
+    radii = sorted(rows)
+    per_seed = np.asarray([rows[r] for r in radii], dtype=float)
+    if per_seed.shape != (len(radii), 10) or not np.isfinite(per_seed).all():
+        raise ValueError('Incomplete extended curve')
+    curve[field] = dict(per_seed=per_seed.tolist(), mean=per_seed.mean(axis=-1).tolist(),
+                        p20=np.percentile(per_seed, 20, axis=-1).tolist(),
+                        p80=np.percentile(per_seed, 80, axis=-1).tolist())
+    return radii
+
+
+def load_extended_full_n_data(kind):
+    """load_full_n_data plus the full-N radius extension of 26 November 2026: Neural CCG at radii 1 and 2
+    (green_fullN_radius_extension_20261126, same cached nominal policies, controller and evaluator) and SRO-FA at
+    radius 2 (sro_nn_split_20261015/run_full_n.py --method FA, after reproducing the historical radius-1.5 costs)."""
+    data = load_full_n_data(kind)
+    summary = json.loads((EXTENSION / 'summary.json').read_text())
+    if summary['status'] != 'completed':
+        raise ValueError('Full-N Neural CCG extension is not complete')
+    sro = json.loads((SRO_EXTENSION / 'summary.json').read_text())
+    check = json.loads((SRO_EXTENSION / 'reproduction_check.json').read_text())
+    if sro['failed'] or check['mismatches'] or kind not in sro['cases']:
+        raise ValueError('SRO-FA extension failed or did not reproduce the historical full-N costs')
+    for panel in data['panels']:
+        n = panel['Ntotal']
+        rows = [r for r in summary['results'] if r['kind'] == kind and r['Ntotal'] == n]
+        new = {}
+        for r in rows:
+            new.setdefault(r['radius'], {})[r['seed']] = r
+        if sorted(new) != [1.0, 2.0] or any(sorted(v) != list(range(10)) for v in new.values()):
+            raise ValueError(f'Incomplete Neural CCG extension for {kind} N={n}')
+        green = panel['green']
+        for field, key in (('oos', 'mean_oos'), ('finite_pool', 'finite_pool_mean')):
+            radii = _insert(green, field, {rho: [new[rho][s][key] for s in range(10)] for rho in new})
+        green['radius'] = radii
+        values = {}
+        for rho in sro['radii']:
+            jobs = [json.loads((SRO_EXTENSION / 'jobs' / f'fullN_FA_{kind}_N{n}_s{s}_r{rho:g}.json').read_text())
+                    for s in range(10)]
+            if any(j['status'] != 'completed' for j in jobs):
+                raise ValueError('Incomplete SRO-FA extension')
+            values[rho] = [j['test']['figure_mean'] for j in jobs]
+        panel['sro_fa']['radius'] = _insert(panel['sro_fa'], 'oos', values)
+    data['radius_extension_provenance'] = dict(
+        neural_ccg=dict(path=str(EXTENSION / 'summary.json'), radii=[1.0, 2.0],
+                        sha256=hashlib.sha256((EXTENSION / 'summary.json').read_bytes()).hexdigest()),
+        sro_fa=dict(path=str(SRO_EXTENSION / 'summary.json'), radii=sro['radii'],
+                    reproduction_check=str(SRO_EXTENSION / 'reproduction_check.json')),
+        note='Same test set and seeds; new points fitted on all N rows like the rest of the sweep.')
+    return data

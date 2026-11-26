@@ -26,12 +26,12 @@ def load_shipping_data():
     return data
 
 
-def build_shipping_figure(data):
+def build_shipping_figure(data, **kwargs):
     if data['return_rule'] != 'stopping_checkpoint':
         raise ValueError('Require shipping stopping checkpoints')
     display = deepcopy(data)
     display['selection_rule'] = data['return_rule']
-    return build_figure(display, 3)
+    return build_figure(display, 3, **kwargs)
 
 
 def main():

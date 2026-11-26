@@ -37,7 +37,7 @@ def load_data(r):
     return json.loads(payload), digest
 
 
-def build_figure(data, r):
+def build_figure(data, r, max_radius=1.5, ticks=TICKS):
     validate_plot_data(data, r)
     if (data['selection_rule'] != 'stopping_checkpoint'
             or data['seeds'] != list(range(10))
@@ -52,7 +52,7 @@ def build_figure(data, r):
             if ref['kind'] not in REFERENCE_STYLES:
                 raise ValueError(f"Unsupported reference: {ref['kind']}")
         for method in ('green', 'sro_fa'):
-            if panel[method]['radius'][-1] != 1.5:
+            if panel[method]['radius'][-1] != max_radius:
                 raise ValueError('Unexpected comparison radius endpoint')
 
     with plt.rc_context({
@@ -91,8 +91,8 @@ def build_figure(data, r):
                                  label=label)
                 handles.setdefault(label, line)
             ax.set_xscale('symlog', linthresh=.001, linscale=.8)
-            ax.set_xlim(0, 1.5)
-            ax.set_xticks(TICKS)
+            ax.set_xlim(0, max_radius)
+            ax.set_xticks(ticks)
             ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f'{value:g}'))
             ax.xaxis.set_minor_locator(NullLocator())
             ax.tick_params(axis='both', labelsize=6, pad=2)
