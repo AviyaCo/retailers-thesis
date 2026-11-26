@@ -1,0 +1,296 @@
+{
+  "selection_seal_sha256": "1e466dabbb88054533a475cd53032aecced812ecb9982822e2fa688cba7c57a6",
+  "results": [
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 50,
+      "seed": 0,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N50_s0_r1.5",
+      "validation_mean": 84.92465717778252,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N50_s0_r1.5.npz",
+      "policy_sha256": "9420c6469f1628c174d9115e44f776e5b53d7736fba60b7caab55485133dcf1d",
+      "still_edge": false,
+      "test": {
+        "mean": 72.95999605618701,
+        "wall_time_s": 0.03495797701179981
+      },
+      "base_test_mean": 72.95999605618701
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 50,
+      "seed": 2,
+      "rho": 2.0,
+      "base_rho": 1.5,
+      "id": "FA_R10_N50_s2_r2",
+      "validation_mean": 72.72301789625897,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/edge_extension_20261125/policies/FA_R10_N50_s2_r2.npz",
+      "policy_sha256": "173b229afc7bb3a9ca29fc886ceda26ff6c8dad70abc72bd6e3345c6dddc5994",
+      "still_edge": false,
+      "test": {
+        "mean": 73.13830951849381,
+        "wall_time_s": 0.031079035252332687
+      },
+      "base_test_mean": 73.04211404706184
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 50,
+      "seed": 3,
+      "rho": 2.0,
+      "base_rho": 1.5,
+      "id": "FA_R10_N50_s3_r2",
+      "validation_mean": 80.32280890188483,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/edge_extension_20261125/policies/FA_R10_N50_s3_r2.npz",
+      "policy_sha256": "fa23cd19bcb3d025ff4a05f36a3e2973643207cbe8f87be355074804dca8151e",
+      "still_edge": false,
+      "test": {
+        "mean": 73.19664912211607,
+        "wall_time_s": 0.03258393798023462
+      },
+      "base_test_mean": 73.3589417911455
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 50,
+      "seed": 4,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N50_s4_r1.5",
+      "validation_mean": 70.87009319505233,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N50_s4_r1.5.npz",
+      "policy_sha256": "46a4d31a069c4fc4deaf8c1dbe54c55e680f83a16519945e95870c535a91573e",
+      "still_edge": false,
+      "test": {
+        "mean": 73.79475771429037,
+        "wall_time_s": 0.03215249814093113
+      },
+      "base_test_mean": 73.79475771429037
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 50,
+      "seed": 8,
+      "rho": 2.0,
+      "base_rho": 1.5,
+      "id": "FA_R10_N50_s8_r2",
+      "validation_mean": 80.31942091545821,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/edge_extension_20261125/policies/FA_R10_N50_s8_r2.npz",
+      "policy_sha256": "d70320fe9a1981789c3b2ad46cc9e69203249323abc13282a840718696bce6b3",
+      "still_edge": false,
+      "test": {
+        "mean": 72.97453545214276,
+        "wall_time_s": 0.03417040966451168
+      },
+      "base_test_mean": 72.95274149895548
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 0,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s0_r1.5",
+      "validation_mean": 76.53213840590091,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s0_r1.5.npz",
+      "policy_sha256": "569ba791a6c19f2c9e6ce76e191f85a27767ddac1b0e58dea774e836a827e418",
+      "still_edge": false,
+      "test": {
+        "mean": 72.83429675845728,
+        "wall_time_s": 0.10277506709098816
+      },
+      "base_test_mean": 72.83429675845728
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 1,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s1_r1.5",
+      "validation_mean": 75.25567009791723,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s1_r1.5.npz",
+      "policy_sha256": "4b789000a9122bf12633f094a1e008a97323079408446570b54978955791834a",
+      "still_edge": false,
+      "test": {
+        "mean": 72.719955215963,
+        "wall_time_s": 0.14188308361917734
+      },
+      "base_test_mean": 72.719955215963
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 2,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s2_r1.5",
+      "validation_mean": 72.08608795953054,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s2_r1.5.npz",
+      "policy_sha256": "ed8d5e977153fd0359f16d626002fd421482af68a1f9e512d5a5de0c526bd3d6",
+      "still_edge": false,
+      "test": {
+        "mean": 72.7721677133593,
+        "wall_time_s": 0.15090338047593832
+      },
+      "base_test_mean": 72.7721677133593
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 3,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s3_r1.5",
+      "validation_mean": 74.3499734485726,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s3_r1.5.npz",
+      "policy_sha256": "de2072d54da7de28ecf08539f1af2f884bb2b6176df89d5c59e667d29867e559",
+      "still_edge": false,
+      "test": {
+        "mean": 72.3293968330763,
+        "wall_time_s": 0.1427329471334815
+      },
+      "base_test_mean": 72.3293968330763
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 4,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s4_r1.5",
+      "validation_mean": 69.94968473547063,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s4_r1.5.npz",
+      "policy_sha256": "67defdbc7dda4881ed91c0965ee09b7cffc33b6a623cb95a2c56659bd4efd6fd",
+      "still_edge": false,
+      "test": {
+        "mean": 72.95177575207342,
+        "wall_time_s": 0.14015714172273874
+      },
+      "base_test_mean": 72.95177575207342
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 5,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s5_r1.5",
+      "validation_mean": 67.23272343464427,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s5_r1.5.npz",
+      "policy_sha256": "a9ccc0a06c59b041014892619f8303576ed1af5e5586ac4480ec0ab2d07d72c7",
+      "still_edge": false,
+      "test": {
+        "mean": 72.43516860379171,
+        "wall_time_s": 0.14633814711123705
+      },
+      "base_test_mean": 72.43516860379171
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 6,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s6_r1.5",
+      "validation_mean": 73.60991692506443,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s6_r1.5.npz",
+      "policy_sha256": "97d4637bde4a43c7d95a35c0fbb6b4db6f17103018fa91c7f80e78161c2a1791",
+      "still_edge": false,
+      "test": {
+        "mean": 72.63265429572985,
+        "wall_time_s": 0.14091106224805117
+      },
+      "base_test_mean": 72.63265429572985
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 7,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s7_r1.5",
+      "validation_mean": 69.57196910781721,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s7_r1.5.npz",
+      "policy_sha256": "f3bbb4d08ae6f75738490346eeccd0272d64e722e24916bac16f1bb3ae2610d7",
+      "still_edge": false,
+      "test": {
+        "mean": 72.55288299648993,
+        "wall_time_s": 0.1349318092688918
+      },
+      "base_test_mean": 72.55288299648993
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 8,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s8_r1.5",
+      "validation_mean": 68.48788093192904,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s8_r1.5.npz",
+      "policy_sha256": "b40e4ac11b9b94a49093e09a492e4f6d778248c38c8c9f691d5f580e85a2ff22",
+      "still_edge": false,
+      "test": {
+        "mean": 72.3622954853798,
+        "wall_time_s": 0.12723465077579021
+      },
+      "base_test_mean": 72.3622954853798
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 200,
+      "seed": 9,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N200_s9_r1.5",
+      "validation_mean": 71.25361718848202,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N200_s9_r1.5.npz",
+      "policy_sha256": "e8f2c2f108be69f761e44ce6fdd891c0c87bc59141578bdc6307be54dd2d0e16",
+      "still_edge": false,
+      "test": {
+        "mean": 72.31197096945915,
+        "wall_time_s": 0.12719332333654165
+      },
+      "base_test_mean": 72.31197096945915
+    },
+    {
+      "method": "FA",
+      "case": "R10",
+      "n": 800,
+      "seed": 6,
+      "rho": 1.5,
+      "base_rho": 1.5,
+      "id": "FA_R10_N800_s6_r1.5",
+      "validation_mean": 74.62913675558227,
+      "policy_path": "/data/home/aviyac/retailers_experiment/workspace/05_history/original_paths/retailers_moreau_training_selected/sro_nn_split_20261015/runs/production_v1/policies/FA_R10_N800_s6_r1.5.npz",
+      "policy_sha256": "93f7891dbfea4c440b268496076c5d047fa148ad0e9cfb243a47cc164ddc3cd7",
+      "still_edge": false,
+      "test": {
+        "mean": 72.43533874235234,
+        "wall_time_s": 0.3819660013541579
+      },
+      "base_test_mean": 72.43533874235234
+    }
+  ],
+  "elapsed_s": 25660.962832427584,
+  "workers": 8,
+  "ended_at_utc": "2026-11-25T19:30:53.541697+00:00"
+}

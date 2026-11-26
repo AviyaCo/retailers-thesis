@@ -1,7 +1,7 @@
 {
   "kind": "filesystem-compatibility invocation; NOT measured model runtime",
   "started_at": "2026-11-25T12:29:24.780924+00:00",
-  "status": "running",
+  "status": "completed",
   "cwd": "/data/home/aviyac/retailers_moreau_training_selected/green_R10_N50_N200_N800_20260924/extension_radius2_20260925",
   "command": [
     "/data/home/aviyac/ap_env/bin/python",
@@ -41,5 +41,8 @@
     "retailers_moreau_N50_R3_net16_v2": "retailers_experiment/workspace/05_history/original_paths/retailers_moreau_N50_R3_net16_v2",
     "retailers_scs_vs_moreau": "retailers_experiment/workspace/05_history/original_paths/retailers_scs_vs_moreau"
   },
-  "historical_records_modified": false
+  "historical_records_modified": false,
+  "returncode": 0,
+  "ended_at": "2026-11-25T17:51:22.294552+00:00",
+  "wall_seconds": 19317.51302825939
 }

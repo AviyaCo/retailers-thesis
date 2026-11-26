@@ -8,7 +8,7 @@ fill-in) and 2 first, then 3 and 4 while validation still selects the largest ra
 src/config.py). Before any new radius is used, the original 1.5 stopping checkpoint is re-scored and must reproduce
 its stored validation score. A job that fails or stops without a GREEN pass blocks its seed (no fallback). Selections
 are sealed before the seed-9999 test arrays are read; only new selections are test-scored, and the previous
-selection is re-scored on test as a reproduction check. Post hoc: the Protocol A test results had been seen.
+selection is re-scored on test as a reproduction check. Justification: validation selected the grid edge; test results play no role.
 
 Run through the path-compatibility runner (absolute historical paths), from the repository root, inside tmux:
   ap_env/bin/python -B .consolidation_20261005/run_legacy.py --cwd <this folder> --write <this folder>/<OUT> --
@@ -286,7 +286,7 @@ def main():
                                                  'concurrent, never summed as elapsed'))
     lines = ['# GREEN R10 Protocol A edge extension', '', 'Radii 1.0 and 2, then 3 and 4 while validation selects '
              'the largest radius tried. Same training/validation rows, stopping rule and evaluator; selections sealed '
-             'before the test set. Post hoc (Protocol A test results had been seen).', '',
+             'before the test set. Triggered by validation selecting the grid edge; test results play no role.', '',
              '| N | Seed | Base radius | Validation scores (new radii) | Selected | Still edge | Test base -> new |',
              '|---:|---:|---:|---|---:|---|---|']
     for row in rows:

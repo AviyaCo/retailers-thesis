@@ -1,0 +1,97 @@
+{
+ "sealed_at_utc": "2026-11-25T14:12:52.689336+00:00",
+ "rule": "largest radius within 1e-6 of the minimum validation score",
+ "first": [
+  1.0,
+  2.0
+ ],
+ "ladder": [
+  2.0,
+  3.0,
+  4.0
+ ],
+ "rows": [
+  {
+   "R": 3,
+   "Ntotal": 50,
+   "seed": 1,
+   "base_radius": 1.5,
+   "base_test_mean": 21.73468969894238,
+   "validation_ids": [
+    14,
+    29,
+    27,
+    28,
+    23,
+    17,
+    38,
+    45,
+    12,
+    46
+   ],
+   "scores": {
+    "0": 19.129358315705673,
+    "0.001": 19.129358315705673,
+    "0.003": 19.129358315705673,
+    "0.01": 19.129358315705673,
+    "0.03": 19.129358315705673,
+    "0.2": 18.434879239275958,
+    "0.4": 18.57362143703789,
+    "0.7": 18.29017375523503,
+    "1": 18.855389665835116,
+    "1.5": 18.129061403738792,
+    "2": 19.236892138146906
+   },
+   "base_validation_reproduced": {
+    "mean": 18.129061403738792,
+    "wall_time_s": 0.12210463266819715,
+    "reused": false
+   },
+   "blocked": null,
+   "new_policies": {
+    "1": {
+     "checkpoint": "/data/home/aviyac/retailers_moreau_training_selected/N50_R3_train40_val10/edge_extension_20261125/ccg/seed_1/radius_1/candidate_08/candidate.pth",
+     "checkpoint_sha256": "38cd1b3678bb2955517c80dc3fe6ebbce651261a38b354ccf3b3e6972a861efb",
+     "state_sha256": "702b9778928e864233be6927ac5f986e8deedae0bee6ff1172c4b5de9ee61598",
+     "stopping_candidate_id": 8,
+     "run_status": "completed",
+     "run_terminal_status": "separation_satisfied",
+     "run_mp_count": 15,
+     "ccg_wall_time_s": 5823.985014912672,
+     "through_stop_ap_mp_time_s": 2991.317990018055,
+     "lr_net": 0.05,
+     "validation": {
+      "mean": 18.855389665835116,
+      "wall_time_s": 0.02247151266783476,
+      "reused": false
+     }
+    },
+    "2": {
+     "checkpoint": "/data/home/aviyac/retailers_moreau_training_selected/N50_R3_train40_val10/edge_extension_20261125/ccg/seed_1/radius_2/candidate_05/candidate.pth",
+     "checkpoint_sha256": "b0418193df803a9e6d1b83107e3907753a7d0328f686a6351f9aa32e82c58102",
+     "state_sha256": "bf4cbecf0f8a87fcea686583a28779a07be0636108a85d747a1bce526a7bb47a",
+     "stopping_candidate_id": 5,
+     "run_status": "completed",
+     "run_terminal_status": "separation_satisfied",
+     "run_mp_count": 13,
+     "ccg_wall_time_s": 3853.6042391331866,
+     "through_stop_ap_mp_time_s": 1907.7813892746344,
+     "lr_net": 0.05,
+     "validation": {
+      "mean": 19.236892138146906,
+      "wall_time_s": 0.05412721075117588,
+      "reused": false
+     }
+    }
+   },
+   "selected_radius": 1.5,
+   "still_edge": false,
+   "selected_policy": {
+    "checkpoint": "/data/home/aviyac/retailers_experiment/archive/retailers_moreau_training_selected/N50_R3_train40_val10/results/20260916T080636.766867Z/ccg/seed_1/radius_1.5/candidate_05/candidate.pth",
+    "checkpoint_sha256": "c10859dd2e37188354a3cf36d71032e00949ffc26de4e1075aa1ac7c7080470a",
+    "state_sha256": "46d2e3a3e2b8c2f151ec8df40732e09ad14caa812bdca746f4fe788394ab8056"
+   }
+  }
+ ],
+ "test_accessed": false
+}

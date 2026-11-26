@@ -165,6 +165,22 @@ runs only this preflight). The R=10 driver uses `extension_radius2_20260925/back
 from the never-run radius-2 design to the radii 1, 2, 3, 4 (an indentation error that prevented import was fixed;
 its unit tests pass). Results: each output's `RESULTS.md`/`results.json` (SRO-FA: `RESULTS.md`, `test_results.json`).
 
+**Outcome (finished 25 November 2026).** Every extended selection is now interior to its grid; radii 3 and 4 were
+never selected.
+
+| Method | Setting | Seeds extended | New selections | Mean test cost (10 seeds), before -> after |
+|---|---|---|---|---|
+| Neural CCG | R=10 N=50 | 2, 5, 7, 8, 9 | seeds 2, 9: 1.5 -> 1.0; others stay 1.5 (radius 2 never best) | 73.0281 ± 1.7643 -> 73.0062 ± 1.7428 |
+| Neural CCG | R=3 N=50 | 1 | stays 1.5 (1.0: 18.855, 1.5: 18.129, 2: 19.237) | unchanged (20.5449) |
+| SRO-FA | R=10 N=50 | 0, 2, 3, 4, 8 | seeds 2, 3, 8: 1.5 -> 2 (radius 3 worse); 0, 4 stay 1.5 | 73.8966 ± 0.9076 -> 73.8921 ± 0.9078 |
+| SRO-FA | R=10 N=200 | all | all stay 1.5 (radius 2 worse on every seed) | unchanged (72.5903) |
+| SRO-FA | R=10 N=800 | 6 | stays 1.5 | unchanged (72.2893) |
+
+The original radius-1.5 policies reproduced their stored validation and test values exactly. Runtime: Neural CCG
+radius 1.0 took 0.5-3.2 h and radius 2 1.2-5.3 h per seed (5.37 h elapsed, 10 workers); SRO-FA N=800 radius 2 took
+7.1 h, N=200 84-108 s, N=50 2-4 s (7.1 h elapsed, 8 workers). The server load was 80-210 on 72 CPUs during these
+runs, so these times are not comparable with the historical ones.
+
 ## 5. Protocol B — full-sample radius sweep (paper figures)
 
 | Method | Entry point |
