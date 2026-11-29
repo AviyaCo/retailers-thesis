@@ -258,6 +258,13 @@ figures are extended to these radii (user decision), for all three experiments, 
 | SRO-FA, radius 2 (90 fits) | `sro_nn_split_20261015/run_full_n.py --method FA --cases R3 R10 shipping_R3 --radii 2 --check-radius 1.5 --output runs/fullN_FA_r2_20261126 --workers 8` (from its folder) |
 | Figures | `python -m comparison.paper_figures.render_epsilon --extended` → `published_straight_epsilon_extended_r2/`, `shipping_published_straight_epsilon_extended_r2/` |
 
+**Status (checked 29 November 2026): not completed.** Both production runs were launched on 26 November
+(Neural CCG 09:50, 20 workers) and terminated by SIGTERM (exit 143) at 10:14 the same day. The reason is not
+recorded in the logs; the server was oversubscribed by concurrent Hydro jobs at the time. Only the SRO-FA
+radius-1.5 reproduction check finished (60/60 test costs identical, `reproduction_check.json`). No radius-1 or
+radius-2 configuration of either method finished. The `*_extended_r2/` figure folders do not exist. The
+manuscript figures and text use the original grid (up to 1.5).
+
 `extend.py` reuses the frozen backend, the cached full-N nominal policies, the GREEN controller and the evaluation
 helpers of `green_fullN_cv_20261011`; it only admits radii 1 and 2 in its own processes and manifests. Its preflight
 reran three original configurations (identical learned states and stopping candidates) and re-scored three original
