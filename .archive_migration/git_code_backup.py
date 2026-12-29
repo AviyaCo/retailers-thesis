@@ -56,6 +56,12 @@ RESULT_JSON = re.compile(r'^(config|selections|selection_seal|test_results|selec
 TRAINING = 'workspace/05_history/original_paths/retailers_moreau_training_selected/'
 # Final per-seed results behind the paper table, figures and paired tests (small; reproduction targets).
 FINAL_RESULTS = {
+    'comparison/fresh_test_20261230/plan.json',
+    'comparison/fresh_test_20261230/analysis.json',
+    'comparison/fresh_test_20261230/knn_label_diagnostic.json',
+    'comparison/fresh_test_20261230/knn_policies/fits.json',
+    'comparison/fresh_test_20261230/control_seed9999/results.json',
+    'comparison/fresh_test_20261230/test/results.json',
     TRAINING + 'green_validation_R3_R10_20261015/production_v1/results.json',
     TRAINING + 'green_validation_R3_R10_20261015/production_v1/summary.json',
     TRAINING + 'shipping_validation_qpositive_20261006/production_v1/summary.json',

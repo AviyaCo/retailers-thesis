@@ -138,8 +138,10 @@ exact original command of each campaign is in its `*.invocation.json` /
 - **Data:** `src/config.py::split_data`. Data seed s sets the global NumPy seed;
   ξ1, ξ2 are truncated normals. Protocol A permutes rows with `default_rng(100000+s)` and
   keeps the first 4N/5 for training (40/160/640) and the last N/5 for validation (10/40/160).
-- **Test set:** 10,000 scenarios from seed 9999, common to all methods. It was inspected in
-  earlier exploratory sweeps, so treat it as a reused held-out set.
+- **Main test set (Protocol A):** 10,000 scenarios from seed 20261230, generated on 30 December 2026 after all policies,
+  radii and tests had been fixed; each policy was evaluated on it once (section 8).
+- **Development test set:** 10,000 scenarios from seed 9999, used by every campaign below and by the figures. It was
+  inspected in earlier exploratory sweeps, so results on it are descriptive.
 - **Neural CCG radii:** 0, .001, .003, .01, .03, .2, .4, .7, 1.5; learning rates .005/.01/.05.
 - **Stopping rule:** first candidate with relative AP–pool gap < 1%, cap 40 MPs. The method returns the
   stopping checkpoint with its own pool.
@@ -333,6 +335,20 @@ Saved outputs:
 - [statistical_tests_20261102/RESULTS.md](comparison/paper_figures/statistical_tests_20261102/RESULTS.md):
   `paired_tests.json`, `best_radius_hindsight*.json`, `R10_adversary_timing_fullN.json`
 - [statistical_tests_validation_20261103/RESULTS.md](comparison/paper_figures/statistical_tests_validation_20261103/RESULTS.md)
+
+### Main test set (30 December 2026)
+
+[comparison/fresh_test_20261230/](comparison/fresh_test_20261230/RESULTS.md) evaluates the 270 final policies on seed 20261230.
+Run the steps of `run.py` in this order: `fit-knn`, `control`, `seal`, `test`, `report`. Results already exist and are
+never overwritten; copy the script to a new folder at the same level to repeat it.
+
+- `control` reproduces the stored seed-9999 means: 180/180 Neural CCG and SRO-FA values exactly, 90/90 SAA-kNN values
+  within 4e-15.
+- `plan.json` (SHA-256 in `plan.sha256`) was written before the new set existed. It holds the policy hashes and the tests.
+- **SAA-kNN depends on the optimal SAA solution that the solver returns.** The stored values need the default Gurobi thread
+  count, and for R=10, N=800, seed 1 primal simplex. `knn_label_diagnostic.py` (seed 9999 only) shows that other
+  optimal solutions change its mean cost by up to 3.4. With barrier and crossover it is cheaper than Neural CCG at R=10, N=800
+  (67.07 against 68.25) and equal at R=3, N=50 (20.536 against 20.545).
 
 ## 9. Timing
 

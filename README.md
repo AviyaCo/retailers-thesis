@@ -29,7 +29,9 @@ Each runs with N = 50/200/800 samples and ten data seeds, under two protocols:
    (R=3, R=10) and [comparison/paper_figures/shipping_published_straight_epsilon/](comparison/paper_figures/shipping_published_straight_epsilon/).
 3. Statistical tests: [statistical_tests_20261102/RESULTS.md](comparison/paper_figures/statistical_tests_20261102/RESULTS.md)
    (Protocol B) and [statistical_tests_validation_20261103/RESULTS.md](comparison/paper_figures/statistical_tests_validation_20261103/RESULTS.md)
-   (Protocol A).
+   (Protocol A, development test set).
+4. Main Protocol A results on a test set generated after all policies were fixed:
+   [comparison/fresh_test_20261230/RESULTS.md](comparison/fresh_test_20261230/RESULTS.md).
 
 **Environment:** `bash setup_env.sh` installs the exact package versions ([requirements.txt](requirements.txt)).
 Gurobi needs your own licence.
